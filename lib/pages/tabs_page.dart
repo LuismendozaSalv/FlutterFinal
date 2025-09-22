@@ -1,7 +1,7 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_news_apps/pages/tab1_page.dart';
+import 'package:flutter_news_apps/pages/tab2_page.dart';
 import 'package:provider/provider.dart';
 
 class TabsPage extends StatelessWidget {
@@ -10,8 +10,8 @@ class TabsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => new _NavegacionModel(),
-      child: Scaffold(
+      create: (_) => _NavegacionModel(),
+      child: const Scaffold(
         body: _Paginas(),
         bottomNavigationBar: _Navegacion(),
       ),
@@ -29,19 +29,14 @@ class _Navegacion extends StatelessWidget {
     final navegacionModel = Provider.of<_NavegacionModel>(context);
 
     return BottomNavigationBar(
-      currentIndex: navegacionModel.paginaActual,
-      onTap: (index) => navegacionModel.paginaActual = index,
-      items: [
-        BottomNavigationBarItem(
-          icon: Icon(Icons.person),
-          label: 'Top'
-        ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.public),
-          label: 'Business'
-        ),
-      ]
-    );
+        currentIndex: navegacionModel.paginaActual,
+        onTap: (index) => navegacionModel.paginaActual = index,
+        type: BottomNavigationBarType.fixed,
+        items: [
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Top'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.public), label: 'Categories'),
+        ]);
   }
 }
 
@@ -57,18 +52,12 @@ class _Paginas extends StatelessWidget {
     return PageView(
       controller: navegacionModel.pageController,
       physics: NeverScrollableScrollPhysics(),
-      children: [
-        Tab1Page(),
-        Container(
-          color: Colors.green,
-        )
-      ],
+      children: [Tab1Page(), Tab2Page()],
     );
   }
 }
 
 class _NavegacionModel with ChangeNotifier {
-
   int _paginaActual = 0;
 
   final PageController _pageController = PageController();
@@ -79,12 +68,8 @@ class _NavegacionModel with ChangeNotifier {
 
   set paginaActual(int valor) {
     this._paginaActual = valor;
-    this._pageController.animateToPage(
-      valor, 
-      duration: Duration(milliseconds: 200), 
-      curve: Curves.easeInOut
-    );
+    this._pageController.animateToPage(valor,
+        duration: Duration(milliseconds: 200), curve: Curves.easeInOut);
     notifyListeners();
   }
-
 }

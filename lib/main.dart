@@ -16,7 +16,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => NewsServices()),
+        ChangeNotifierProvider(create: (_) => NewsServices("")),
       ],
       child: MaterialApp(
         title: 'Flutter Demo',
